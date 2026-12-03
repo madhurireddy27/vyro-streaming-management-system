@@ -402,6 +402,10 @@
         <fields>NAME</fields>
         <relatedList>Refund_Request__c.Subscriber__c</relatedList>
     </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <relatedList>Subscriber_Profile__c.Subscriber__c</relatedList>
+    </relatedLists>
     <relatedObjects>AccountId</relatedObjects>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>

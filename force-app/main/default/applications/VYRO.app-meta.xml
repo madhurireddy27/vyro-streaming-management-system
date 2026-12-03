@@ -24,6 +24,7 @@
     <tabs>Refund_Request__c</tabs>
     <tabs>standard-report</tabs>
     <tabs>standard-Dashboard</tabs>
+    <tabs>Genre__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>VYRO_UtilityBar</utilityBar>
 </CustomApplication>

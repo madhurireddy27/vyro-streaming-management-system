@@ -31,6 +31,7 @@
     <tabs>Payment_Transaction__c</tabs>
     <tabs>Refund_Request__c</tabs>
     <tabs>Subscription__c</tabs>
+    <tabs>Genre__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>LightningSales_UtilityBar</utilityBar>
 </CustomApplication>

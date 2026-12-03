@@ -186,9 +186,13 @@
     <tabs>Payment_Transaction__c</tabs>
     <tabs>Refund_Request__c</tabs>
     <tabs>Subscription__c</tabs>
+    <tabs>Genre__c</tabs>
     <workspaceConfig>
         <mappings>
             <tab>Content__c</tab>
+        </mappings>
+        <mappings>
+            <tab>Genre__c</tab>
         </mappings>
         <mappings>
             <tab>Payment_Transaction__c</tab>
