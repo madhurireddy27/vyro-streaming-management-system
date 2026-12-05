@@ -44,5 +44,6 @@
     <tabs>Refund_Request__c</tabs>
     <tabs>Subscription__c</tabs>
     <tabs>Genre__c</tabs>
+    <tabs>standard-AgentContextEngine</tabs>
     <uiType>Lightning</uiType>
 </CustomApplication>
