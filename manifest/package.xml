@@ -26,7 +26,7 @@
         <name>CustomApplication</name>
     </types>
 
-        <types>
+    <types>
         <members>*</members>
         <name>Profile</name>
     </types>
@@ -44,6 +44,23 @@
     <types>
         <members>Content__c</members>
         <name>SharingRules</name>
+    </types>
+
+    <!-- Epic 3: Declarative Automation -->
+
+    <types>
+        <members>*</members>
+        <name>Flow</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>CustomPermission</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>ApprovalProcess</name>
     </types>
 
     <version>68.0</version>

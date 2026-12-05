@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <choices>
+        <name>Access_Issue</name>
+        <choiceText>Unable to access subscription</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Unable to access subscription</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Activation_Issue</name>
+        <choiceText>Subscription activated incorrectly</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Subscription activated incorrectly</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Charged_Twice</name>
+        <choiceText>Charged twice</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Charged twice</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Choice_Duplicate_Charge</name>
+        <choiceText>Duplicate Charge</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Duplicate Charge</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Choice_Other</name>
+        <choiceText>Other</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Other</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Choice_Payment_Issue</name>
+        <choiceText>Payment Issue</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Payment Issue</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Choice_Service_Issue</name>
+        <choiceText>Service Issue</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Service Issue</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Incorrect_Amount</name>
+        <choiceText>Incorrect payment amount</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Incorrect payment amount</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Multiple_Transactions</name>
+        <choiceText>Multiple transactions for one subscription</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Multiple transactions for one subscription</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Payment_Failed</name>
+        <choiceText>Payment failed but amount deducted</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Payment failed but amount deducted</stringValue>
+        </value>
+    </choices>
+    <customProperties>
+        <name>ScreenProgressIndicator</name>
+        <value>
+            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
+        </value>
+    </customProperties>
+    <ends>
+        <name>END_ELEMENT_1</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_2</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <environments>Default</environments>
+    <formulas>
+        <name>RefundReason</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    {!RefundCategory} = &quot;Payment Issue&quot;,
+    &quot;Payment Issue: &quot; &amp; {!PaymentIssueDetails},
+    &quot;Duplicate Charge: &quot; &amp; {!DuplicateChargeDetails}
+)</expression>
+    </formulas>
+    <interviewLabel>VYRO - Refund Request Wizard {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>VYRO - Refund Request Wizard</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_Refund_Request</name>
+        <label>Create Refund Request</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Refund_Request_Submitted</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Refund_Request_Error</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Payment_Transaction__c</field>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Reason__c</field>
+            <value>
+                <elementReference>RefundReason</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Refund_Amount__c</field>
+            <value>
+                <elementReference>RefundAmount</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Request_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Submitted</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subscriber__c</field>
+            <value>
+                <elementReference>Get_Related_Subscription.Subscriber__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Refund_Request__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Payment_Transaction</name>
+        <label>Get Payment Transaction</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Related_Subscription</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Payment_Transaction__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Related_Subscription</name>
+        <label>Get Related Subscription</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Enter_Refund_Details</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Payment_Transaction.Subscription__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Subscription__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Enter_Refund_Details</name>
+        <label>Enter Refund Details</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Create_Refund_Request</targetReference>
+        </connector>
+        <fields>
+            <name>Payment_Information</name>
+            <fieldText>&lt;p&gt;Payment Information&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Payment Transaction: {!Get_Payment_Transaction.Name}&lt;/p&gt;&lt;p&gt;Original Payment Amount: {!Get_Payment_Transaction.Amount__c}&lt;/p&gt;&lt;p&gt;Subscriber: {!Get_Related_Subscription.Subscriber__c}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>RefundAmount</name>
+            <dataType>Currency</dataType>
+            <fieldText>Refund Amount</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <scale>2</scale>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <validationRule>
+                <errorMessage>&lt;p&gt;&lt;code&gt;Refund amount must be greater than zero and cannot exceed the original payment amount.&lt;/code&gt;&lt;/p&gt;</errorMessage>
+                <formulaExpression>AND(
+    {!RefundAmount} &gt; 0,
+    {!RefundAmount} &lt;= {!Get_Payment_Transaction.Amount__c}
+)</formulaExpression>
+            </validationRule>
+        </fields>
+        <fields>
+            <name>RefundCategory</name>
+            <choiceReferences>Choice_Payment_Issue</choiceReferences>
+            <choiceReferences>Choice_Duplicate_Charge</choiceReferences>
+            <choiceReferences>Choice_Service_Issue</choiceReferences>
+            <choiceReferences>Choice_Other</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Refund Category</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>PaymentIssueDetails</name>
+            <choiceReferences>Payment_Failed</choiceReferences>
+            <choiceReferences>Incorrect_Amount</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Payment Issue Details</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>RefundCategory</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Choice_Payment_Issue</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>DuplicateChargeDetails</name>
+            <choiceReferences>Charged_Twice</choiceReferences>
+            <choiceReferences>Multiple_Transactions</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Duplicate Charge Details</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>RefundCategory</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>DuplicateChargeDetails</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Refund_Request_Error</name>
+        <label>Refund Request Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>END_ELEMENT_2</targetReference>
+        </connector>
+        <fields>
+            <name>Error_Message</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;We couldn&apos;t submit your refund request.&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Please try again or contact the VYRO operations team.&lt;/p&gt;&lt;p&gt;Error details: {!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Refund_Request_Submitted</name>
+        <label>Refund Request Submitted</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </connector>
+        <fields>
+            <name>Success_Message</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Your refund request has been submitted successfully!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Our operations team will review your request and update its status.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Payment_Transaction</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

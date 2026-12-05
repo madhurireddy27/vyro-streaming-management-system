@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Published_Release_Date_Change</fullName>
+    <active>true</active>
+    <description>Prevents changing the release date after content is published.</description>
+    <errorConditionFormula>AND(
+    NOT($Permission.Bypass_Validation),
+    ISPICKVAL(Status__c, &quot;Published&quot;),
+    ISCHANGED(Release_Date__c)
+)</errorConditionFormula>
+    <errorDisplayField>Release_Date__c</errorDisplayField>
+    <errorMessage>Release Date cannot be changed after content is published.</errorMessage>
+</ValidationRule>
