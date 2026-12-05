@@ -26,5 +26,25 @@
         <name>CustomApplication</name>
     </types>
 
+        <types>
+        <members>*</members>
+        <name>Profile</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>PermissionSet</name>
+    </types>
+
+    <types>
+        <members>*</members>
+        <name>Role</name>
+    </types>
+
+    <types>
+        <members>Content__c</members>
+        <name>SharingRules</name>
+    </types>
+
     <version>68.0</version>
 </Package>

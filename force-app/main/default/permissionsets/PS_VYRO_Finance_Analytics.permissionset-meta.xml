@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>For Finance and business analytics</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PS_VYRO_Finance_Analytics</label>
+</PermissionSet>
